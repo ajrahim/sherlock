@@ -1,0 +1,215 @@
+/* ============================================================
+   Sherlock — Modal Styles
+   Standalone stylesheet loaded by modal.html (web-accessible).
+   ============================================================ */
+
+:root {
+  --sh-primary: #4f46e5;
+  --sh-primary-hover: #4338ca;
+  --sh-bg: #ffffff;
+  --sh-text: #18181b;
+  --sh-border: #e4e4e7;
+  --sh-input-bg: #f4f4f5;
+  --sh-font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sh-bg: #1e1e2e;
+    --sh-text: #e4e4e7;
+    --sh-border: #2e2e3e;
+    --sh-input-bg: #27273a;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--sh-font);
+  color: var(--sh-text);
+}
+
+.sherlock-modal {
+  background: var(--sh-bg);
+  padding: 24px;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--sh-primary);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.badge-icon {
+  font-size: 16px;
+}
+
+.mic-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sh-input-bg);
+  color: var(--sh-text);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.mic-btn:hover {
+  background: rgba(79, 70, 229, 0.15);
+  color: var(--sh-primary);
+}
+
+.mic-btn.recording {
+  background: #ef4444;
+  color: #fff;
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+.mic-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.description {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 14px;
+  border: 1.5px solid var(--sh-border);
+  border-radius: 12px;
+  background: var(--sh-input-bg);
+  color: var(--sh-text);
+  font: 14px/1.5 var(--sh-font);
+  resize: none;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.description:focus {
+  border-color: var(--sh-primary);
+}
+
+.description.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+.interim {
+  font-size: 13px;
+  color: #9ca3af;
+  min-height: 18px;
+  padding: 4px 2px;
+  font-style: italic;
+}
+
+.error {
+  font-size: 13px;
+  color: #ef4444;
+  padding: 8px 0;
+}
+
+.submit-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: var(--sh-primary);
+  color: #fff;
+  font: 600 15px/1 var(--sh-font);
+  border-radius: 12px;
+  text-align: center;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--sh-primary-hover);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.submit-icon {
+  font-size: 16px;
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/* ---- Animations ---- */
+
+@keyframes mic-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

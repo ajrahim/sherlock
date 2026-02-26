@@ -1,0 +1,16 @@
+/* ============================================================
+   Sherlock — Content Script Styles
+   Marker overlay + toast notification
+   ============================================================ */
+
+/* The marker and toast live inside Shadow DOM containers,
+   but we still need a host element on the page. */
+
+.sherlock-marker-host,
+.sherlock-modal-host,
+.sherlock-toast-host {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  pointer-events: none;
+}

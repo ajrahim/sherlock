@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sherlock — Settings</title>
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --bg: #f9fafb;
+        --card-bg: #ffffff;
+        --text: #18181b;
+        --text-secondary: #71717a;
+        --border: #e4e4e7;
+        --input-bg: #f4f4f5;
+        --success: #059669;
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f0f1a;
+          --card-bg: #1e1e2e;
+          --text: #e4e4e7;
+          --text-secondary: #a1a1aa;
+          --border: #2e2e3e;
+          --input-bg: #27273a;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 520px;
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .subtitle {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 28px;
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 16px;
+      }
+
+      .card h2 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        color: var(--text-secondary);
+      }
+
+      input[type="text"],
+      input[type="url"],
+      input[type="password"],
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        background: var(--input-bg);
+        color: var(--text);
+        font: 14px/1.4 var(--font);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary);
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+      }
+
+      .toggle-row span {
+        font-size: 14px;
+      }
+
+      .toggle {
+        position: relative;
+        width: 44px;
+        height: 24px;
+      }
+
+      .toggle input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .toggle-slider {
+        position: absolute;
+        inset: 0;
+        background: var(--border);
+        border-radius: 24px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .toggle-slider::before {
+        content: "";
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+
+      .toggle input:checked + .toggle-slider {
+        background: var(--primary);
+      }
+
+      .toggle input:checked + .toggle-slider::before {
+        transform: translateX(20px);
+      }
+
+      .save-btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #fff;
+        font: 600 15px/1 var(--font);
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .save-btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .test-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        margin-top: 8px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        background: transparent;
+        color: var(--text);
+        font: 500 14px/1 var(--font);
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+
+      .test-btn:hover {
+        border-color: var(--primary);
+        background: rgba(79, 70, 229, 0.06);
+      }
+
+      .test-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .conn-status {
+        text-align: center;
+        font-size: 13px;
+        margin-top: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .conn-status.visible {
+        opacity: 1;
+      }
+
+      .conn-status.ok {
+        background: rgba(5, 150, 105, 0.1);
+        color: var(--success);
+      }
+
+      .conn-status.err {
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+      }
+
+      .status {
+        text-align: center;
+        font-size: 14px;
+        margin-top: 12px;
+        color: var(--success);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .status.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🕵🏻 Sherlock Settings</h1>
+      <p class="subtitle">Configure your Sherlock extension.</p>
+
+      <div class="card">
+        <h2>Connection</h2>
+        <div class="field">
+          <label for="endpoint">Middleware URL</label>
+          <input
+            type="url"
+            id="endpoint"
+            placeholder="https://sherlockmiddleware--sherlock-agent.us-east4.hosted.app"
+          />
+        </div>
+        <div class="field">
+          <label for="apiKey">API Key (optional)</label>
+          <input type="password" id="apiKey" placeholder="Bearer token" />
+        </div>
+        <button class="test-btn" id="test-btn">Test Connection</button>
+        <div class="conn-status" id="conn-status"></div>
+      </div>
+
+      <div class="card">
+        <h2>Preferences</h2>
+        <div class="toggle-row">
+          <span>Notification Sounds</span>
+          <label class="toggle">
+            <input type="checkbox" id="notifSounds" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="field" style="margin-top: 12px">
+          <label for="voiceLang">Voice Language</label>
+          <select id="voiceLang">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="es-ES">Spanish</option>
+            <option value="fr-FR">French</option>
+            <option value="de-DE">German</option>
+            <option value="pt-BR">Portuguese (BR)</option>
+            <option value="ja-JP">Japanese</option>
+            <option value="zh-CN">Chinese (Simplified)</option>
+            <option value="ko-KR">Korean</option>
+            <option value="ar-SA">Arabic</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="save-btn" id="save-btn">Save Settings</button>
+      <p class="status" id="status">✓ Settings saved</p>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
